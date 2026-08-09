@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import Add from "../../components/modal/add/Add";
 import Edit from "../../components/modal/edit/Edit";
-import Delete from "@/app/components/modal/delete/Delete";
+import Delete from "../../components/modal/delete/Delete";
 
 interface Category {
   id: number;
@@ -143,7 +143,7 @@ const Product = () => {
   // ==================================================
 
   return (
-    <div className="container-fluid">
+    <div>
       {/* ================= HEADER ================= */}
 
       <div className="d-flex justify-content-between align-items-center mb-4">
@@ -232,7 +232,6 @@ const Product = () => {
       {/* ================= EDIT ================= */}
 
       <Edit
-        key={editProduct?.id ?? "empty"}
         show={showEditModal}
         close={closeEditModal}
         product={editProduct}

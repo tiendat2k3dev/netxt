@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import productValidation from "../../../utils/productValidation";
 
 interface Category {
   id: number;
@@ -22,12 +23,6 @@ interface EditProps {
 }
 
 const Edit = ({ show, close, product, onEdit }: EditProps) => {
-  const [name, setName] = useState(product?.name ?? "");
-  const [price, setPrice] = useState(product ? String(product.price) : "");
-  const [categoryId, setCategoryId] = useState(
-    product?.category?.id ? String(product.category.id) : "",
-  );
-
   // Dữ liệu danh mục giả
   const categories: Category[] = [
     {
@@ -44,41 +39,36 @@ const Edit = ({ show, close, product, onEdit }: EditProps) => {
     },
   ];
 
-  const handleSubmit = () => {
-    if (!product) {
-      return;
-    }
+  if (!show || !product) {
+    return null;
+  }
 
-    const trimmedName = name.trim();
-    const nextPrice = Number(price);
-
-    if (!trimmedName || Number.isNaN(nextPrice) || nextPrice < 0) {
-      return;
-    }
-
+  const handleSubmit = (values: {
+    name: string;
+    price: string;
+    categoryId: string;
+  }) => {
     // Tìm category
-    const category = categories.find((item) => String(item.id) === categoryId);
+    const category = categories.find(
+      (item) => String(item.id) === values.categoryId,
+    );
 
     // Tạo product đã sửa
     const updatedProduct: ProductType = {
       ...product,
-      name: trimmedName,
-      price: nextPrice,
+      name: values.name.trim(),
+      price: Number(values.price),
       category: category ?? product.category,
     };
 
     console.log("Product sau khi sửa:", updatedProduct);
 
-    // Gửi product đã sửa về Product
+    // Gửi product đã sửa về Product.tsx
     onEdit(updatedProduct);
 
     // Đóng modal
     close();
   };
-
-  if (!show || !product) {
-    return null;
-  }
 
   return (
     <>
@@ -100,70 +90,109 @@ const Edit = ({ show, close, product, onEdit }: EditProps) => {
               ></button>
             </div>
 
-            {/* Body */}
-            <div className="modal-body">
-              {/* Tên */}
-              <div className="mb-3">
-                <label className="form-label">Tên sản phẩm</label>
+            {/* Formik */}
+            <Formik
+              enableReinitialize
+              initialValues={{
+                name: product.name,
+                price: String(product.price),
+                categoryId: product.category?.id
+                  ? String(product.category.id)
+                  : "",
+              }}
+              validationSchema={productValidation}
+              onSubmit={handleSubmit}
+            >
+              <Form>
+                {/* Body */}
+                <div className="modal-body">
+                  {/* Tên */}
+                  <div className="mb-3">
+                    <label htmlFor="name" className="form-label">
+                      Tên sản phẩm
+                    </label>
 
-                <input
-                  type="text"
-                  className="form-control"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
+                    <Field
+                      id="name"
+                      name="name"
+                      type="text"
+                      className="form-control"
+                      placeholder="Nhập tên sản phẩm"
+                    />
 
-              {/* Giá */}
-              <div className="mb-3">
-                <label className="form-label">Giá</label>
+                    <ErrorMessage
+                      name="name"
+                      component="div"
+                      className="text-danger mt-1"
+                    />
+                  </div>
 
-                <input
-                  type="number"
-                  className="form-control"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                />
-              </div>
+                  {/* Giá */}
+                  <div className="mb-3">
+                    <label htmlFor="price" className="form-label">
+                      Giá
+                    </label>
 
-              {/* Danh mục */}
-              <div className="mb-3">
-                <label className="form-label">Danh mục</label>
+                    <Field
+                      id="price"
+                      name="price"
+                      type="number"
+                      className="form-control"
+                      placeholder="Nhập giá"
+                    />
 
-                <select
-                  className="form-select"
-                  value={categoryId}
-                  onChange={(e) => setCategoryId(e.target.value)}
-                >
-                  <option value="">-- Chọn danh mục --</option>
+                    <ErrorMessage
+                      name="price"
+                      component="div"
+                      className="text-danger mt-1"
+                    />
+                  </div>
 
-                  {categories.map((item) => (
-                    <option key={item.id} value={String(item.id)}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+                  {/* Danh mục */}
+                  <div className="mb-3">
+                    <label htmlFor="categoryId" className="form-label">
+                      Danh mục
+                    </label>
 
-            {/* Footer */}
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={close}
-              >
-                Huỷ
-              </button>
+                    <Field
+                      as="select"
+                      id="categoryId"
+                      name="categoryId"
+                      className="form-select"
+                    >
+                      <option value="">-- Chọn danh mục --</option>
 
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={handleSubmit}
-              >
-                Cập nhật
-              </button>
-            </div>
+                      {categories.map((item) => (
+                        <option key={item.id} value={String(item.id)}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </Field>
+
+                    <ErrorMessage
+                      name="categoryId"
+                      component="div"
+                      className="text-danger mt-1"
+                    />
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={close}
+                  >
+                    Huỷ
+                  </button>
+
+                  <button type="submit" className="btn btn-primary">
+                    Cập nhật
+                  </button>
+                </div>
+              </Form>
+            </Formik>
           </div>
         </div>
       </div>
