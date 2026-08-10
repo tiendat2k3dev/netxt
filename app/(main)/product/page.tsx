@@ -6,24 +6,10 @@ import Add from "../../components/modal/add/Add";
 import Edit from "../../components/modal/edit/Edit";
 import Delete from "../../components/modal/delete/Delete";
 
-interface Category {
-  id: number;
-  name: string;
-}
-
-interface ProductType {
-  id: number;
-  name: string;
-  price: number;
-  category?: Category;
-}
+import type { ProductType } from ".././../types/product";
 
 const Product = () => {
   const table = ["STT", "Name", "Price", "Danh mục", "Action"];
-
-  // ==================================================
-  // PRODUCTS
-  // ==================================================
 
   const [products, setProducts] = useState<ProductType[]>([
     {
@@ -55,50 +41,39 @@ const Product = () => {
     },
   ]);
 
-  // ==================================================
-  // ADD
-  // ==================================================
+  // ================= ADD =================
 
   const [showAddModal, setShowAddModal] = useState(false);
 
-  // Mở modal Add
   const handleAddClick = () => {
     setShowAddModal(true);
   };
 
-  // Đóng modal Add
   const closeAddModal = () => {
     setShowAddModal(false);
   };
 
-  // Thêm product
   const handleAddProduct = (newProduct: ProductType) => {
     setProducts((prev) => [...prev, newProduct]);
-
     setShowAddModal(false);
   };
 
-  // ==================================================
-  // EDIT
-  // ==================================================
+  // ================= EDIT =================
 
   const [showEditModal, setShowEditModal] = useState(false);
 
   const [editProduct, setEditProduct] = useState<ProductType | null>(null);
 
-  // Click Edit
   const handleEditClick = (product: ProductType) => {
     setEditProduct(product);
     setShowEditModal(true);
   };
 
-  // Đóng Edit
   const closeEditModal = () => {
     setShowEditModal(false);
     setEditProduct(null);
   };
 
-  // Cập nhật product
   const handleEditProduct = (updatedProduct: ProductType) => {
     setProducts((prev) =>
       prev.map((product) =>
@@ -110,27 +85,22 @@ const Product = () => {
     setEditProduct(null);
   };
 
-  // ==================================================
-  // DELETE
-  // ==================================================
+  // ================= DELETE =================
 
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const [deleteProduct, setDeleteProduct] = useState<ProductType | null>(null);
 
-  // Click Delete
   const handleDeleteClick = (product: ProductType) => {
     setDeleteProduct(product);
     setShowDeleteModal(true);
   };
 
-  // Đóng Delete
   const closeDeleteModal = () => {
     setShowDeleteModal(false);
     setDeleteProduct(null);
   };
 
-  // Xóa product
   const handleDeleteProduct = (productId: number) => {
     setProducts((prev) => prev.filter((product) => product.id !== productId));
 
@@ -138,14 +108,9 @@ const Product = () => {
     setDeleteProduct(null);
   };
 
-  // ==================================================
-  // RETURN
-  // ==================================================
-
   return (
     <div>
-      {/* ================= HEADER ================= */}
-
+      {/* HEADER */}
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2>Product Management</h2>
 
@@ -154,8 +119,7 @@ const Product = () => {
         </button>
       </div>
 
-      {/* ================= SEARCH ================= */}
-
+      {/* SEARCH */}
       <div className="mb-3">
         <div className="input-group">
           <input
@@ -168,8 +132,7 @@ const Product = () => {
         </div>
       </div>
 
-      {/* ================= TABLE ================= */}
-
+      {/* TABLE */}
       <table className="table table-bordered table-hover">
         <thead className="table-dark">
           <tr>
@@ -183,21 +146,15 @@ const Product = () => {
           {products.length > 0 ? (
             products.map((product, index) => (
               <tr key={product.id}>
-                {/* STT */}
                 <td>{index + 1}</td>
 
-                {/* Name */}
                 <td>{product.name}</td>
 
-                {/* Price */}
                 <td>{product.price.toLocaleString("vi-VN")} VNĐ</td>
 
-                {/* Category */}
                 <td>{product.category?.name}</td>
 
-                {/* Action */}
                 <td>
-                  {/* EDIT */}
                   <button
                     className="btn btn-warning btn-sm me-2"
                     onClick={() => handleEditClick(product)}
@@ -205,7 +162,6 @@ const Product = () => {
                     Edit
                   </button>
 
-                  {/* DELETE */}
                   <button
                     className="btn btn-danger btn-sm"
                     onClick={() => handleDeleteClick(product)}
@@ -225,12 +181,10 @@ const Product = () => {
         </tbody>
       </table>
 
-      {/* ================= ADD ================= */}
-
+      {/* ADD */}
       <Add show={showAddModal} close={closeAddModal} onAdd={handleAddProduct} />
 
-      {/* ================= EDIT ================= */}
-
+      {/* EDIT */}
       <Edit
         show={showEditModal}
         close={closeEditModal}
@@ -238,8 +192,7 @@ const Product = () => {
         onEdit={handleEditProduct}
       />
 
-      {/* ================= DELETE ================= */}
-
+      {/* DELETE */}
       <Delete
         show={showDeleteModal}
         close={closeDeleteModal}

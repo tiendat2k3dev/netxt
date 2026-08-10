@@ -1,18 +1,6 @@
 "use client";
 
-import React from "react";
-
-interface Category {
-  id: number;
-  name: string;
-}
-
-interface ProductType {
-  id: number;
-  name: string;
-  price: number;
-  category?: Category;
-}
+import type { ProductType } from "../../../types/product";
 
 interface DeleteProps {
   show: boolean;
@@ -41,7 +29,7 @@ const Delete = ({ show, close, product, onDelete }: DeleteProps) => {
   return (
     <>
       {/* Background */}
-      <div className="modal-backdrop fade show"></div>
+      <div className="modal-backdrop fade show" onClick={close} />
 
       {/* Modal */}
       <div className="modal fade show d-block" tabIndex={-1} role="dialog">
@@ -51,11 +39,7 @@ const Delete = ({ show, close, product, onDelete }: DeleteProps) => {
             <div className="modal-header">
               <h5 className="modal-title">Xóa sản phẩm</h5>
 
-              <button
-                type="button"
-                className="btn-close"
-                onClick={close}
-              ></button>
+              <button type="button" className="btn-close" onClick={close} />
             </div>
 
             {/* Body */}

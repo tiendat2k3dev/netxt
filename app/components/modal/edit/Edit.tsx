@@ -2,18 +2,7 @@
 
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import productValidation from "../../../utils/productValidation";
-
-interface Category {
-  id: number;
-  name: string;
-}
-
-interface ProductType {
-  id: number;
-  name: string;
-  price: number;
-  category?: Category;
-}
+import type { Category, ProductType } from "../../../types/product";
 
 interface EditProps {
   show: boolean;

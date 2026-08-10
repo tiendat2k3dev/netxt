@@ -1,18 +1,10 @@
 "use client";
+
 import { Formik, Form, Field, ErrorMessage } from "formik";
+
 import productValidation from "../../../utils/productValidation";
 
-interface Category {
-  id: number;
-  name: string;
-}
-
-interface ProductType {
-  id: number;
-  name: string;
-  price: number;
-  category?: Category;
-}
+import type { Category, ProductType } from "../../../types/product";
 
 interface AddProps {
   show: boolean;
@@ -69,7 +61,7 @@ const Add = ({ show, close, onAdd }: AddProps) => {
   return (
     <>
       {/* Background */}
-      <div className="modal-backdrop fade show"></div>
+      <div className="modal-backdrop fade show" onClick={close} />
 
       {/* Modal */}
       <div className="modal fade show d-block" tabIndex={-1} role="dialog">
@@ -79,11 +71,7 @@ const Add = ({ show, close, onAdd }: AddProps) => {
             <div className="modal-header">
               <h5 className="modal-title">Thêm sản phẩm mới</h5>
 
-              <button
-                type="button"
-                className="btn-close"
-                onClick={close}
-              ></button>
+              <button type="button" className="btn-close" onClick={close} />
             </div>
 
             {/* Formik */}
